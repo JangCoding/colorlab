@@ -27,7 +27,7 @@ let triviaViewerIndex = 0;
 let triviaViewerInitialized = false;
 
 // --- Screen Navigation & Tabs ---
-const allScreenIds = ['screenLobby', 'screenGame', 'screenReport', 'screenSandbox', 'screenTrivia', 'screenMemory', 'screenTiger', 'screenChameleon'];
+const allScreenIds = ['screenHome', 'screenLobby', 'screenGame', 'screenReport', 'screenSandbox', 'screenTrivia', 'screenMemory', 'screenTiger', 'screenChameleon'];
 
 function showScreen(screenId) {
   const chamModal = document.getElementById('chamResultModal');
@@ -91,6 +91,7 @@ function selectModeFromDropdown(mode) {
 
 function updateNavTabUI(screenId) {
   const modeMap = {
+    screenHome: { id: 'home', name: '모드 선택', icon: '🏠' },
     screenLobby: { id: 'test', name: '색감 테스트', icon: '🎯' },
     screenGame: { id: 'test', name: '색감 테스트', icon: '🎯' },
     screenReport: { id: 'test', name: '테스트 결과', icon: '🎯' },
@@ -134,7 +135,9 @@ function switchNavTab(tab) {
   // if (tab !== 'shark') {
   //   clearSharkGameTimers();
   // }
-  if (tab === 'test') {
+  if (tab === 'home') {
+    showScreen('screenHome');
+  } else if (tab === 'test') {
     const gameEl = document.getElementById('screenGame');
     const reportEl = document.getElementById('screenReport');
     if (roundsData.length > 0 && currentRoundIndex <= TOTAL_ROUNDS && gameEl && !gameEl.classList.contains('hidden')) {
@@ -529,6 +532,22 @@ window.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowLeft') prevTrivia();
   }
 });
+
+function goToHome() {
+  clearMemoryTimer();
+  clearTigerGameTimers();
+  clearChameleonTimer();
+  sharedAnimalIndex = null;
+  const roundModal = document.getElementById('roundResultModal');
+  if (roundModal) roundModal.classList.add('hidden');
+  const shareModal = document.getElementById('shareCardModal');
+  if (shareModal) shareModal.classList.add('hidden');
+  try {
+    const cleanUrl = window.location.origin + window.location.pathname;
+    window.history.replaceState(null, '', cleanUrl);
+  } catch (e) {}
+  showScreen('screenHome');
+}
 
 function goToLobby() {
   clearMemoryTimer();
@@ -2021,7 +2040,7 @@ window.onload = function() {
   } else {
     selectLobbyMode('rgb');
     selectLobbyDiff(3);
-    showScreen('screenLobby');
+    showScreen('screenHome');
   }
 };
 

@@ -61,7 +61,7 @@
   <!-- Global Header -->
   <header class="w-full border-b border-white/60 bg-white/75 backdrop-blur-md sticky top-0 z-40 shadow-xs">
     <div class="max-w-3xl mx-auto px-3 sm:px-4 py-2 sm:py-2.5 flex items-center justify-between">
-      <div class="flex items-center gap-2 cursor-pointer select-none" onclick="goToLobby()">
+      <div class="flex items-center gap-2 cursor-pointer select-none" onclick="goToHome()">
         <div id="headerLogo" class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-gradient-to-tr from-amber-400 via-rose-400 to-indigo-500 flex items-center justify-center shadow-md shadow-rose-300/40 text-sm sm:text-base text-white">
           🎯
         </div>
@@ -183,8 +183,98 @@
     </div>
   </header>
 
+  <!-- SCREEN 0: Main Hub (바둑판 모드 선택 메인 페이지) -->
+  <main id="screenHome" class="w-full max-w-2xl mx-auto px-3 sm:px-4 py-5 sm:py-8 flex-1 flex flex-col justify-center">
+    <div class="text-center mb-5 sm:mb-7">
+      <div class="inline-block px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 border border-indigo-200/80 text-xs font-bold mb-3 shadow-xs">
+        🎨 Color Ground · 색채 감각 놀이터
+      </div>
+      <h2 class="text-xl sm:text-3xl font-black text-slate-800 tracking-tight mb-2">
+        어떤 색감 챌린지를 해볼까요?
+      </h2>
+      <p class="text-xs sm:text-sm font-medium text-slate-600 max-w-md mx-auto">
+        정밀 색감 측정부터 동물 시각 생존 게임, 자유 조색까지 원하는 모드를 골라보세요.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 mb-6">
+      <button type="button" onclick="switchNavTab('test')" class="group text-left p-4 sm:p-5 rounded-2xl bg-white/85 hover:bg-white border-2 border-indigo-200/80 hover:border-indigo-400 shadow-sm hover:shadow-md transition-all active:scale-[0.98] flex flex-col justify-between gap-2.5 cursor-pointer">
+        <div class="flex items-center justify-between">
+          <span class="text-3xl sm:text-4xl group-hover:scale-110 transition-transform">🎯</span>
+          <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700">10문제</span>
+        </div>
+        <div>
+          <div class="font-black text-sm sm:text-base text-slate-800 mb-0.5">색감 테스트</div>
+          <div class="text-[11px] sm:text-xs text-slate-500 font-medium leading-snug">RGB·CMY 조색 정밀 측정 & 상위 % 분석</div>
+        </div>
+      </button>
+
+      <button type="button" onclick="switchNavTab('chameleon')" class="group text-left p-4 sm:p-5 rounded-2xl bg-white/85 hover:bg-white border-2 border-emerald-200/80 hover:border-emerald-400 shadow-sm hover:shadow-md transition-all active:scale-[0.98] flex flex-col justify-between gap-2.5 cursor-pointer">
+        <div class="flex items-center justify-between">
+          <span class="text-3xl sm:text-4xl group-hover:scale-110 transition-transform">🦎</span>
+          <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">HOT</span>
+        </div>
+        <div>
+          <div class="font-black text-sm sm:text-base text-slate-800 mb-0.5">카멜레온의 위장술</div>
+          <div class="text-[11px] sm:text-xs text-slate-500 font-medium leading-snug">12초 안에 주변 자연 색과 완벽 동화</div>
+        </div>
+      </button>
+
+      <button type="button" onclick="switchNavTab('tiger')" class="group text-left p-4 sm:p-5 rounded-2xl bg-white/85 hover:bg-white border-2 border-amber-200/80 hover:border-amber-400 shadow-sm hover:shadow-md transition-all active:scale-[0.98] flex flex-col justify-between gap-2.5 cursor-pointer">
+        <div class="flex items-center justify-between">
+          <span class="text-3xl sm:text-4xl group-hover:scale-110 transition-transform">🦌</span>
+          <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">서바이벌</span>
+        </div>
+        <div>
+          <div class="font-black text-sm sm:text-base text-slate-800 mb-0.5">사슴과 호랑이</div>
+          <div class="text-[11px] sm:text-xs text-slate-500 font-medium leading-snug">적록색맹 시야 속 숨은 호랑이 찾기</div>
+        </div>
+      </button>
+
+      <button type="button" onclick="switchNavTab('memory')" class="group text-left p-4 sm:p-5 rounded-2xl bg-white/85 hover:bg-white border-2 border-purple-200/80 hover:border-purple-400 shadow-sm hover:shadow-md transition-all active:scale-[0.98] flex flex-col justify-between gap-2.5 cursor-pointer">
+        <div class="flex items-center justify-between">
+          <span class="text-3xl sm:text-4xl group-hover:scale-110 transition-transform">🧠</span>
+          <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-purple-100 text-purple-700">기억력</span>
+        </div>
+        <div>
+          <div class="font-black text-sm sm:text-base text-slate-800 mb-0.5">색채 순간기억력</div>
+          <div class="text-[11px] sm:text-xs text-slate-500 font-medium leading-snug">5초 동안 색을 기억해 비슷한 색 골라내기</div>
+        </div>
+      </button>
+
+      <button type="button" onclick="switchNavTab('sandbox')" class="group text-left p-4 sm:p-5 rounded-2xl bg-white/85 hover:bg-white border-2 border-sky-200/80 hover:border-sky-400 shadow-sm hover:shadow-md transition-all active:scale-[0.98] flex flex-col justify-between gap-2.5 cursor-pointer">
+        <div class="flex items-center justify-between">
+          <span class="text-3xl sm:text-4xl group-hover:scale-110 transition-transform">🎨</span>
+          <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-sky-100 text-sky-700">실험실</span>
+        </div>
+        <div>
+          <div class="font-black text-sm sm:text-base text-slate-800 mb-0.5">자유 모드</div>
+          <div class="text-[11px] sm:text-xs text-slate-500 font-medium leading-snug">빛(RGB)과 물감(CMY) 자유 배합 실험</div>
+        </div>
+      </button>
+
+      <button type="button" onclick="switchNavTab('trivia')" class="group text-left p-4 sm:p-5 rounded-2xl bg-white/85 hover:bg-white border-2 border-rose-200/80 hover:border-rose-400 shadow-sm hover:shadow-md transition-all active:scale-[0.98] flex flex-col justify-between gap-2.5 cursor-pointer">
+        <div class="flex items-center justify-between">
+          <span class="text-3xl sm:text-4xl group-hover:scale-110 transition-transform">🐾</span>
+          <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">도감 15</span>
+        </div>
+        <div>
+          <div class="font-black text-sm sm:text-base text-slate-800 mb-0.5">동물 색채 토막상식</div>
+          <div class="text-[11px] sm:text-xs text-slate-500 font-medium leading-snug">15가지 동물의 신기한 시각 능력 도감</div>
+        </div>
+      </button>
+    </div>
+
+    <div class="lobby-support">
+      <a href="https://ko-fi.com/N5R82CKMMJ" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-[#72a4f2] hover:brightness-105 text-white text-xs font-extrabold shadow-sm transition-all">
+        <span>☕</span>
+        <span>Donate</span>
+      </a>
+    </div>
+  </main>
+
     <!-- SCREEN 1: Game Setup / Lobby -->
-  <main id="screenLobby" class="w-full max-w-xl mx-auto px-3 sm:px-4 py-3 sm:py-6 flex-1 flex flex-col justify-start sm:justify-center">
+  <main id="screenLobby" class="hidden w-full max-w-xl mx-auto px-3 sm:px-4 py-3 sm:py-6 flex-1 flex flex-col justify-start sm:justify-center">
     <div class="text-center mb-4 sm:mb-6">
       <div id="heroBadge" class="inline-block px-3 py-1 rounded-full bg-rose-100 text-rose-700 border border-rose-200/80 text-xs font-semibold mb-3 shadow-xs">
         🎨 나의 색 감각 역량 측정하기
