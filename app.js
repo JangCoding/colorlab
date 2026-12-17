@@ -96,7 +96,7 @@ function updateNavTabUI(screenId) {
     screenGame: { id: 'test', name: '색감 테스트', icon: '🎯' },
     screenReport: { id: 'test', name: '테스트 결과', icon: '🎯' },
     screenChameleon: { id: 'chameleon', name: '카멜레온', icon: '🦎' },
-    screenTiger: { id: 'tiger', name: '사슴과 호랑이', icon: '🦌' },
+    screenTiger: { id: 'tiger', name: '동물의 눈', icon: '🦌' },
     screenMemory: { id: 'memory', name: '순간기억', icon: '🧠' },
     screenSandbox: { id: 'sandbox', name: '자유 모드', icon: '🎨' },
     screenTrivia: { id: 'trivia', name: '토막상식', icon: '🐾' }
