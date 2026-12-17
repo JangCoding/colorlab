@@ -1895,7 +1895,7 @@ async function downloadShareCardImage() {
 
     const imageUri = canvas.toDataURL('image/png');
     const link = document.createElement('a');
-    link.download = `ColorLab_색감테스트_결과.png`;
+    link.download = `ColorGround_색감테스트_결과.png`;
     link.href = imageUri;
     link.click();
 
@@ -1935,7 +1935,7 @@ async function shareCardNative() {
     const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
     if (!blob) throw new Error('Blob conversion failed');
 
-    const file = new File([blob], 'ColorLab_Result.png', { type: 'image/png' });
+    const file = new File([blob], 'ColorGround_Result.png', { type: 'image/png' });
     const shareUrl = encodeResultsToUrl();
 
     const animalName = currentAssignedAnimal ? currentAssignedAnimal.animal.title : '결과';
@@ -1947,7 +1947,7 @@ async function shareCardNative() {
 
     const shareData = {
       title: `[색감 테스트] 내 색각 동물: ${animalEmoji} ${animalName}`,
-      text: `[색감 감각 테스트: Color Lab]\n동물 페르소나: ${tierBadge} [${animalEmoji} ${animalName}]\n"${subtitle}"\n난이도: ${diffText} (0~${selectedMax}배율) | ${blindText}\n색감 순위: 상위 ${document.getElementById('cardPercentile').innerText}!\n\n내 결과 확인하기:\n${shareUrl}`,
+      text: `[Color Ground · 색채 감각 놀이터]\n동물 페르소나: ${tierBadge} [${animalEmoji} ${animalName}]\n"${subtitle}"\n난이도: ${diffText} (0~${selectedMax}배율) | ${blindText}\n색감 순위: 상위 ${document.getElementById('cardPercentile').innerText}!\n\n내 결과 확인하기:\n${shareUrl}`,
       files: [file]
     };
 
@@ -2002,7 +2002,7 @@ function copyShareText() {
   const blindText = isFullBlindMode ? '🕶️ 완전 블라인드' : '기본 모드 - 마지막 1문제 블라인드';
   const shareUrl = encodeResultsToUrl();
 
-  const text = `🎨 [색감 감각 테스트: Color Lab]\n동물 페르소나: ${tierBadge} [${animalEmoji} ${animalName}]\n"${subtitle}"\n난이도: ${diffText} (0~${selectedMax}배율) | 모드: ${mode} | ${blindText}\n평균 일치율: ${avg} | 상위 ${rank}\n조작: ${clicks} | 힌트 사용: ${hints}\n\n👉 내 결과 확인 & 나도 도전하기:\n${shareUrl}`;
+  const text = `🎨 [Color Ground · 색채 감각 놀이터]\n동물 페르소나: ${tierBadge} [${animalEmoji} ${animalName}]\n"${subtitle}"\n난이도: ${diffText} (0~${selectedMax}배율) | 모드: ${mode} | ${blindText}\n평균 일치율: ${avg} | 상위 ${rank}\n조작: ${clicks} | 힌트 사용: ${hints}\n\n👉 내 결과 확인 & 나도 도전하기:\n${shareUrl}`;
 
   // Fallback-safe clipboard copy
   const tempInput = document.createElement('textarea');
