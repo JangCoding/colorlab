@@ -55,36 +55,13 @@ button, [role="button"] {
   animation: float-slow 12s infinite ease-in-out 2s;
 }
 
-/* Support Bar (Like + Ko-fi Donate) */
+/* Support Bar (Ko-fi Donate) */
 .lobby-support {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
   flex-wrap: wrap;
-}
-.like-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 36px;
-  padding: 0 14px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.92);
-  color: #be123c;
-  border: 1px solid #fecdd3;
-  font-size: 13px;
-  font-weight: 800;
-  cursor: pointer;
-  box-shadow: 0 2px 6px rgba(244, 63, 94, 0.12);
-  transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.15s ease;
-}
-.like-btn:hover {
-  background: #fff1f2;
-  box-shadow: 0 4px 10px rgba(244, 63, 94, 0.18);
-}
-.like-btn.pop {
-  transform: scale(1.12);
 }
 .kofi-wrap {
   display: inline-flex;
